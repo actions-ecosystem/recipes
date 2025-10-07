@@ -319,6 +319,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions-ecosystem/action-add-assignees@v1
+        if: ${{ github.actor != 'dependabot[bot]' }}
         with:
           github_token: ${{ secrets.github_token }}
           assignees: ${{ github.actor }}
